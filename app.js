@@ -3,8 +3,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, get, set, update, onValue, push, runTransaction, serverTimestamp, onDisconnect } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyAXdwwYL4ImOAAwAG5b4UKSb4mkgSJ6Tc",
+  apiKey: "AIzaSyAXdwwYL4ImOAAwAGo5b4UKSb4mkgSJ6Tc",
   authDomain: "ludo-267eb.firebaseapp.com",
   databaseURL: "https://ludo-267eb-default-rtdb.firebaseio.com",
   projectId: "ludo-267eb",
