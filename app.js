@@ -34,13 +34,33 @@ function setStatus(msg){say("lobbyStatus",msg)}
 function showGame(){ $("lobby").classList.add("hidden"); $("game").classList.remove("hidden"); }
 function showLobby(){ $("game").classList.add("hidden"); $("lobby").classList.remove("hidden"); }
 
-async function boot(){
-  try{
-    if(firebaseConfig.apiKey.startsWith("PASTE_")) throw new Error("কি বালের নেট তোর");
-    app=initializeApp(firebaseConfig); auth=getAuth(app); db=getDatabase(app);
-    const cred=await signInAnonymously(auth); uid=cred.user.uid;
-  }catch(e){setStatus(e.message); $("createRoom").disabled=true;$("showJoin").disabled=true;}
+
+async function boot() {
+  try {
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getDatabase(app);
+
+    setStatus("Firebase Login হচ্ছে...");
+
+    const cred = await signInAnonymously(auth);
+    uid = cred.user.uid;
+
+    setStatus("Firebase Connected!");
+
+    $("createRoom").disabled = false;
+    $("showJoin").disabled = false;
+
+  } catch (e) {
+    console.error("Firebase Error:", e);
+
+    setStatus("Firebase Error: " + e.code + " | " + e.message);
+
+    $("createRoom").disabled = true;
+    $("showJoin").disabled = true;
+  }
 }
+
 $("showJoin").onclick=()=>{$("joinArea").classList.toggle("hidden");};
 $("createRoom").onclick=async()=>{
   if(!uid)return setStatus("");
