@@ -4,72 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <title>বন্ধু লুডু — Online</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="brand-icon">🎲</span><div><b>বন্ধু লুডু</b><small>PLAY • CHAT • HAVE FUN</small></div></div>
-    <span class="online-pill"><i></i> অনলাইন গেম</span>
-  </header>
-
+  
   <main class="shell">
     <section id="lobby" class="panel lobby">
       <div class="hero">
-        <div class="hero-art">🎲</div>
-        <p class="eyebrow">বন্ধুদের সঙ্গে একসাথে</p>
-        <h1>চলো লুডু খেলি!</h1>
-        <p class="muted">নিজের মোবাইল থেকে রুমে যোগ দাও, খেলো আর চ্যাট করো।</p>
-      </div>
-      <div class="form-card">
-        <label for="playerName">তোমার নাম</label>
+              <div class="form-card">
+        <label for="playerName">তোর নাম লেখ</label>
         <input id="playerName" maxlength="18" placeholder="একটি নাম লিখো">
         <div class="two-actions">
-          <button id="createRoom" class="primary">＋ নতুন রুম তৈরি</button>
-          <button id="showJoin" class="secondary">রুমে যোগ দাও</button>
+          <button id="createRoom" class="primary">＋ অন্যের চিপায় ঢুকে যা</button>
+          <button id="showJoin" class="secondary">অন্যের চিপা</button>
         </div>
         <div id="joinArea" class="join-area hidden">
-          <label for="roomCode">রুম কোড</label>
+          <label for="roomCode">চিপা কোড</label>
           <input id="roomCode" maxlength="6" placeholder="যেমন: A1B2C3" autocomplete="off">
-          <button id="joinRoom" class="primary full">রুমে প্রবেশ</button>
+          <button id="joinRoom" class="primary full">চিপায় ঢোক</button>
         </div>
         <p id="lobbyStatus" class="status" aria-live="polite"></p>
       </div>
-      <p class="privacy-note">🔒 কোনো পাসওয়ার্ড বা ব্যক্তিগত অ্যাকাউন্ট লাগবে না। শুধু একটি নাম ও রুম কোড।</p>
-    </section>
+          </section>
 
     <section id="game" class="game-layout hidden">
       <div class="game-main">
         <div class="room-head panel">
-          <div><span class="eyebrow">তোমার রুম</span><h2 id="roomLabel">------</h2></div>
-          <button id="copyRoom" class="secondary small">কোড কপি</button>
-          <button id="leaveRoom" class="ghost small">বের হও</button>
+          <div><span class="eyebrow">তোর চিপা</span><h2 id="roomLabel">------</h2></div>
+          <button id="copyRoom" class="secondary small">চিপা কপি</button>
+          <button id="leaveRoom" class="ghost small">Gud Nait</button>
         </div>
         <div class="players panel" id="players"></div>
         <div class="board-wrap panel">
           <div id="board" class="board" aria-label="লুডু বোর্ড"></div>
           <div class="board-bottom">
-            <div class="turn-info"><span id="turnDot" class="turn-dot"></span><span id="turnText">খেলা শুরু হওয়ার অপেক্ষায়...</span></div>
-            <button id="rollDice" class="dice-button" disabled><span id="diceFace">🎲</span><small>ডাইস</small></button>
+            <div class="turn-info"><span id="turnDot" class="turn-dot"></span><span id="turnText">দম ধর...</span></div>
+            <button id="rollDice" class="dice-button" disabled><span id="diceFace">🎲</span><small>টোকা দে</small></button>
           </div>
-          <p id="gameMessage" class="game-message">রুমে অন্তত ২ জন খেলোয়াড় যোগ হলে খেলা শুরু করা যাবে।</p>
+          <p id="gameMessage" class="game-message">আরও একটা আশুক</p>
           <button id="startGame" class="primary full hidden">খেলা শুরু করো</button>
         </div>
       </div>
 
       <aside class="chat panel">
-        <div class="chat-title"><div><h3>💬 লাইভ চ্যাট</h3><small>রুমের সবার সঙ্গে কথা বলো</small></div><span class="chat-live">LIVE</span></div>
+        <div class="chat-title"><div><h3>বালের কথা ক</h3><small>ভাল্লাগেনা</small></div><span class="chat-live">LIVE</span></div>
         <div id="chatMessages" class="chat-messages"></div>
         <form id="chatForm" class="chat-form">
           <input id="chatInput" maxlength="240" placeholder="মেসেজ লিখো..." autocomplete="off">
           <button aria-label="পাঠাও" type="submit">➤</button>
         </form>
         <div class="quick-emojis">
-          <button type="button">😀</button><button type="button">😂</button><button type="button">🎉</button><button type="button">❤️</button><button type="button">👍</button>
+          <button type="button">😀</button><button type="button">😂</button><button type="button">🫩</button><button type="button">❤️</button><button type="button">🙏</button>
         </div>
       </aside>
     </section>
-    <footer>বন্ধু লুডু · খেলো আনন্দে, কথা বলো সম্মানে</footer>
+
   </main>
 
   <div id="toast" class="toast" role="status"></div>
