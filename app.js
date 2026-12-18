@@ -146,33 +146,23 @@ $("joinRoom").onclick = async () => {
     }, { applyLocally: false });
 
     if (!result.committed) {
-      const latest = await get(r);
-      const data = latest.val();
+  const latest = await get(r);
+  const room = latest.val();
 
-      if (!data) throw new Error("ROOM_NOT_FOUND");
+  if (!room) {
+    throw new Error("ROOM_NOT_FOUND: Firebase-এ Room পাওয়া যাচ্ছে না");
+  }
 
-      if (Object.keys(data.players || {}).length >= 4) {
-        throw new Error("ROOM_FULL");
-      }
+  if (Object.keys(room.players || {}).length >= 4) {
+    throw new Error("ROOM_FULL");
+  }
 
-      if (data.status !== "waiting") {
-        throw new Error("GAME_ALREADY_STARTED");
-      }
+  if (room.status !== "waiting") {
+    throw new Error("GAME_ALREADY_STARTED");
+  }
 
-      throw new Error("JOIN_TRANSACTION_FAILED");
+  throw new Error("JOIN_FAILED");
     }
-
-    await enterRoom(code);
-    setStatus("Room-এ প্রবেশ সফল!");
-
-  } catch (e) {
-  console.error("JOIN ERROR:", e);
-  setStatus("ERROR: " + e.code + " | " + e.message);
-  }
-
-    setStatus("Join Error: " + (e.code || "") + " " + e.message);
-  }
-};
 
 
 async function enterRoom(code){
