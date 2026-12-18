@@ -49,26 +49,93 @@ $("createRoom").onclick=async()=>{
   const room={createdAt:Date.now(),status:"waiting",host:uid,players:{[uid]:{name:myName,color:"red",joinedAt:Date.now(),online:true}},turn:0,turnOrder:[uid],dice:null,game:null};
   try{await set(ref(db,`rooms/${code}`),room);await enterRoom(code);}catch(e){setStatus("আবার শুরু কর: "+e.message);}
 };
-$("joinRoom").onclick=async()=>{
-  if(!uid)return setStatus("");
-  myName=$("playerName").value.trim().slice(0,18);const code=$("roomCode").value.trim().toUpperCase();
-  if(!myName||!code)return setStatus("নাম আর চিপা কোড দুইটাই লিখো");
-  try{
-    const r=ref(db,`rooms/${code}`);const result=await runTransaction(r,room=>{
-      if(!room)return;room.players=room.players||{};
-      if(!room.players[uid]&&Object.keys(room.players).length>=4)return;
-      if(!room.players[uid]){
-        const used=Object.values(room.players).map(p=>p.color);
-        const color=COLORS.find(c=>!used.includes(c));if(!color)return;
-        room.players[uid]={name:myName,color,joinedAt:Date.now(),online:true};
-        room.turnOrder=[...(room.turnOrder||[]),uid];
-      }else room.players[uid].online=true;
+
+$("joinRoom").onclick = async () => {
+  if (!uid) {
+    setStatus("reload");
+    return;
+  }
+
+  myName = $("playerName").value.trim().slice(0, 18);
+  const code = $("roomCode").value.trim().toUpperCase();
+
+  if (!myName) {
+    setStatus("আগে তোমার নাম লেখো।");
+    return;
+  }
+
+  if (!/^[A-Z0-9]{6}$/.test(code)) {
+    setStatus("কোড লেখ");
+    return;
+  }
+
+  setStatus("দম ধর...");
+
+  try {
+    const r = ref(db, `rooms/${code}`);
+
+    const result = await runTransaction(r, room => {
+      if (room === null) return;
+
+      room.players = room.players || {};
+
+      if (room.players[uid]) {
+        room.players[uid].online = true;
+        return room;
+      }
+
+      const playerIds = Object.keys(room.players);
+
+      if (playerIds.length >= 4) return;
+
+      if (room.status !== "waiting") return;
+
+      const usedColors = Object.values(room.players)
+        .map(player => player.color);
+
+      const color = COLORS.find(c => !usedColors.includes(c));
+
+      if (!color) return;
+
+      room.players[uid] = {
+        name: myName,
+        color: color,
+        joinedAt: Date.now(),
+        online: true
+      };
+
+      room.turnOrder = [...(room.turnOrder || []), uid];
+
       return room;
-    });
-    if(!result.committed)throw new Error("দুইটা হইলেই হলো");
+    }, { applyLocally: false });
+
+    if (!result.committed) {
+      const room = result.snapshot.val();
+
+      if (!room) {
+        throw new Error("খেলা শেষ");
+      }
+
+      if (Object.keys(room.players || {}).length >= 4) {
+        throw new Error("জায়গা নাই আর");
+      }
+
+      if (room.status !== "waiting") {
+        throw new Error("গেম শুরু হইছে তুই দূরে গিয়ে মর");
+      }
+
+      throw new Error("বালের সমস্যার কারণে ঢোকা যায়নি");
+    }
+
     await enterRoom(code);
-  }catch(e){setStatus(e.message);}
+    setStatus("");
+
+  } catch (e) {
+    console.error("Join Room Error:", e);
+    setStatus("Join Error: " + e.message);
+  }
 };
+
 async function enterRoom(code){
   roomCode=code;showGame();say("roomLabel",code);$("chatMessages").innerHTML="";
   const presence=ref(db,`rooms/${code}/players/${uid}/online`);
