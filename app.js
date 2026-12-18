@@ -92,7 +92,7 @@ function renderGame(){
   renderPlayers();drawBoard();
   const order=gameData.turnOrder||[],current=order[gameData.turn||0],p=gameData.players?.[current];
   const mine=current===uid&&gameData.status==="playing";
-  $("turnText").textContent=gameData.status==="playing"?(p?`${p.name} (${LABELS[p.color]})-এর পালা`:"খেলা চলছে"):"খেলা শুরু হওয়ার অপেক্ষায়";
+  $("turnText").textContent=gameData.status==="playing"?(p?`${p.name} (${LABELS[p.color]})- দে টোকা`:""):"দম ধর শুরু হোক";
   $("turnDot").style.background=p?colorHex(p.color):"#42d99a";
   $("rollDice").disabled=!mine||gameData.dice!==null;
   $("diceFace").textContent=gameData.dice||"🎲";
@@ -160,9 +160,9 @@ async function moveToken(index){
     else if(dice!==6&&!captured)room.turn=(room.turn+1)%room.turnOrder.length;
     return room;
   });
-  if(!result.committed)toast("এই চালটি করা যাচ্ছে না।");
-  else if(won)toast("অভিনন্দন! তুমি জিতেছো 🎉");
-  else if(captured)toast("প্রতিপক্ষের ঘুঁটি কাটা হয়েছে!");
+  if(!result.committed)toast("বালের গেম বানাইছে");
+  else if(won)toast("অভিনন্দন তুমি গু পেয়েছো🎉");
+  else if(captured)toast("মারা খাও");
 }
 $("chatForm").onsubmit=async e=>{
   e.preventDefault();const message=$("chatInput").value.trim();if(!message||!roomCode)return;
@@ -172,10 +172,10 @@ $("chatForm").onsubmit=async e=>{
 document.querySelectorAll(".quick-emojis button").forEach(b=>b.onclick=()=>{$("chatInput").value+=$( "chatInput").value?` ${b.textContent}`:b.textContent;$("chatInput").focus();});
 function renderChat(messages){
   const box=$("chatMessages");const entries=Object.entries(messages).sort((a,b)=>(a[1].at||0)-(b[1].at||0)).slice(-100);
-  box.innerHTML=entries.map(([id,m])=>`<div class="msg ${m.uid===uid?"mine":""}"><b>${escapeHtml(m.name||"খেলোয়াড়")}</b><p>${escapeHtml(m.text||"")}</p><time>${m.at?new Date(m.at).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"}):""}</time></div>`).join("");
+  box.innerHTML=entries.map(([id,m])=>`<div class="msg ${m.uid===uid?"mine":""}"><b>${escapeHtml(m.name||"লেওরা")}</b><p>${escapeHtml(m.text||"")}</p><time>${m.at?new Date(m.at).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"}):""}</time></div>`).join("");
   box.scrollTop=box.scrollHeight;
 }
-$("copyRoom").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast("রুম কোড কপি হয়েছে!");}catch{toast("রুম কোড: "+roomCode)}};
+$("copyRoom").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast("Room Code");}catch{toast("রুম কোড: "+roomCode)}};
 $("leaveRoom").onclick=leaveRoom;
 async function leaveRoom(){
   if(roomCode&&uid){try{await update(ref(db,`rooms/${roomCode}/players/${uid}`),{online:false});}catch{}}
