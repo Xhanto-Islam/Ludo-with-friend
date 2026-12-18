@@ -36,23 +36,23 @@ function showLobby(){ $("game").classList.add("hidden"); $("lobby").classList.re
 
 async function boot(){
   try{
-    if(firebaseConfig.apiKey.startsWith("PASTE_")) throw new Error("প্রথমে app.js ফাইলে Firebase config বসাতে হবে। README.md দেখো।");
+    if(firebaseConfig.apiKey.startsWith("PASTE_")) throw new Error("কি বালের নেট তোর");
     app=initializeApp(firebaseConfig); auth=getAuth(app); db=getDatabase(app);
     const cred=await signInAnonymously(auth); uid=cred.user.uid;
   }catch(e){setStatus(e.message); $("createRoom").disabled=true;$("showJoin").disabled=true;}
 }
 $("showJoin").onclick=()=>{$("joinArea").classList.toggle("hidden");};
 $("createRoom").onclick=async()=>{
-  if(!uid)return setStatus("Firebase সেটআপ সম্পূর্ণ করো।");
-  myName=$("playerName").value.trim().slice(0,18); if(!myName)return setStatus("আগে তোমার নাম লিখো।");
+  if(!uid)return setStatus("");
+  myName=$("playerName").value.trim().slice(0,18); if(!myName)return setStatus("আগে  নাম লেখ ");
   const code=Math.random().toString(36).slice(2,8).toUpperCase();
   const room={createdAt:Date.now(),status:"waiting",host:uid,players:{[uid]:{name:myName,color:"red",joinedAt:Date.now(),online:true}},turn:0,turnOrder:[uid],dice:null,game:null};
-  try{await set(ref(db,`rooms/${code}`),room);await enterRoom(code);}catch(e){setStatus("রুম তৈরি হয়নি: "+e.message);}
+  try{await set(ref(db,`rooms/${code}`),room);await enterRoom(code);}catch(e){setStatus("আবার শুরু কর: "+e.message);}
 };
 $("joinRoom").onclick=async()=>{
-  if(!uid)return setStatus("Firebase সেটআপ সম্পূর্ণ করো।");
+  if(!uid)return setStatus("");
   myName=$("playerName").value.trim().slice(0,18);const code=$("roomCode").value.trim().toUpperCase();
-  if(!myName||!code)return setStatus("নাম ও রুম কোড দুটোই লিখো।");
+  if(!myName||!code)return setStatus("নাম আর চিপা কোড দুইটাই লিখো");
   try{
     const r=ref(db,`rooms/${code}`);const result=await runTransaction(r,room=>{
       if(!room)return;room.players=room.players||{};
@@ -65,7 +65,7 @@ $("joinRoom").onclick=async()=>{
       }else room.players[uid].online=true;
       return room;
     });
-    if(!result.committed)throw new Error("রুমটি নেই অথবা ৪ জন পূর্ণ।");
+    if(!result.committed)throw new Error("দুইটা হইলেই হলো");
     await enterRoom(code);
   }catch(e){setStatus(e.message);}
 };
@@ -74,7 +74,7 @@ async function enterRoom(code){
   const presence=ref(db,`rooms/${code}/players/${uid}/online`);
   await set(presence,true);onDisconnect(presence).set(false);
   if(unsubRoom)unsubRoom();if(unsubChat)unsubChat();
-  unsubRoom=onValue(roomRef(),snap=>{gameData=snap.val();if(!gameData){toast("রুম পাওয়া যাচ্ছে না");return leaveRoom();}renderGame();});
+  unsubRoom=onValue(roomRef(),snap=>{gameData=snap.val();if(!gameData){toast(" বঙ্গবল্টু মরে নাই");return leaveRoom();}renderGame();});
   unsubChat=onValue(ref(db,`rooms/${code}/messages`),snap=>renderChat(snap.val()||{}));
 }
 function renderPlayers(){
@@ -82,7 +82,7 @@ function renderPlayers(){
   const players=gameData.players||{};
   COLORS.forEach(color=>{
     const p=Object.values(players).find(x=>x.color===color);const el=document.createElement("div");el.className="player-chip";
-    el.innerHTML=`<span class="p-name"><i class="color-dot" style="background:${colorHex(color)}"></i>${p?escapeHtml(p.name):"খেলোয়াড় অপেক্ষায়"}</span><span class="p-state">${p?(p.online?"● অনলাইন":"○ অফলাইন"):"খালি আসন"}</span>`;
+    el.innerHTML=`<span class="p-name"><i class="color-dot" style="background:${colorHex(color)}"></i>${p?escapeHtml(p.name):"নাই"}</span><span class="p-state">${p?(p.online?"●":"○"):""}</span>`;
     box.append(el);
   });
 }
