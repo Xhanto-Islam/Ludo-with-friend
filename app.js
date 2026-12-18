@@ -109,7 +109,10 @@ $("joinRoom").onclick = async () => {
 
     // Room-এ প্রবেশ
     const result = await runTransaction(r, room => {
-      if (!room) return;
+      if (room === null) {
+  console.log("ROOM DATA NULL");
+  return;
+      }
 
       room.players = room.players || {};
 
@@ -163,7 +166,9 @@ $("joinRoom").onclick = async () => {
     setStatus("Room-এ প্রবেশ সফল!");
 
   } catch (e) {
-    console.error("Join Error:", e);
+  console.error("JOIN ERROR:", e);
+  setStatus("ERROR: " + e.code + " | " + e.message);
+  }
 
     setStatus("Join Error: " + (e.code || "") + " " + e.message);
   }
