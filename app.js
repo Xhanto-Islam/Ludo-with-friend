@@ -72,7 +72,7 @@ $("createRoom").onclick=async()=>{
 
 $("joinRoom").onclick = async () => {
   if (!uid) {
-    setStatus("reload");
+    setStatus("Firebase Login হয়নি। পেজ Reload করো।");
     return;
   }
 
@@ -85,17 +85,31 @@ $("joinRoom").onclick = async () => {
   }
 
   if (!/^[A-Z0-9]{6}$/.test(code)) {
-    setStatus("কোড লেখ");
+    setStatus("সঠিক ৬ অক্ষরের Room Code লেখো।");
     return;
   }
 
-  setStatus("দম ধর...");
+  setStatus("Room খোঁজা হচ্ছে...");
 
   try {
     const r = ref(db, `rooms/${code}`);
 
+    // প্রথমে Room আছে কি না পরীক্ষা
+    const check = await get(r);
+
+    if (!check.exists()) {
+      throw new Error("ROOM_NOT_FOUND: এই কোডের Room নেই।");
+    }
+
+    const roomData = check.val();
+
+    if (roomData.status !== "waiting") {
+      throw new Error("GAME_ALREADY_STARTED");
+    }
+
+    // Room-এ প্রবেশ
     const result = await runTransaction(r, room => {
-      if (room === null) return;
+      if (!room) return;
 
       room.players = room.players || {};
 
@@ -104,14 +118,13 @@ $("joinRoom").onclick = async () => {
         return room;
       }
 
-      const playerIds = Object.keys(room.players);
+      const ids = Object.keys(room.players);
 
-      if (playerIds.length >= 4) return;
-
+      if (ids.length >= 4) return;
       if (room.status !== "waiting") return;
 
       const usedColors = Object.values(room.players)
-        .map(player => player.color);
+        .map(p => p.color);
 
       const color = COLORS.find(c => !usedColors.includes(c));
 
@@ -119,7 +132,7 @@ $("joinRoom").onclick = async () => {
 
       room.players[uid] = {
         name: myName,
-        color: color,
+        color,
         joinedAt: Date.now(),
         online: true
       };
@@ -130,31 +143,32 @@ $("joinRoom").onclick = async () => {
     }, { applyLocally: false });
 
     if (!result.committed) {
-      const room = result.snapshot.val();
+      const latest = await get(r);
+      const data = latest.val();
 
-      if (!room) {
-        throw new Error("খেলা শেষ");
+      if (!data) throw new Error("ROOM_NOT_FOUND");
+
+      if (Object.keys(data.players || {}).length >= 4) {
+        throw new Error("ROOM_FULL");
       }
 
-      if (Object.keys(room.players || {}).length >= 4) {
-        throw new Error("জায়গা নাই আর");
+      if (data.status !== "waiting") {
+        throw new Error("GAME_ALREADY_STARTED");
       }
 
-      if (room.status !== "waiting") {
-        throw new Error("গেম শুরু হইছে তুই দূরে গিয়ে মর");
-      }
-
-      throw new Error("বালের সমস্যার কারণে ঢোকা যায়নি");
+      throw new Error("JOIN_TRANSACTION_FAILED");
     }
 
     await enterRoom(code);
-    setStatus("");
+    setStatus("Room-এ প্রবেশ সফল!");
 
   } catch (e) {
-    console.error("Join Room Error:", e);
-    setStatus("Join Error: " + e.message);
+    console.error("Join Error:", e);
+
+    setStatus("Join Error: " + (e.code || "") + " " + e.message);
   }
 };
+
 
 async function enterRoom(code){
   roomCode=code;showGame();say("roomLabel",code);$("chatMessages").innerHTML="";
