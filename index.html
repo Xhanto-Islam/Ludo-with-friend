@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="bn">
 <head>
@@ -5,63 +6,135 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101827">
   <link rel="stylesheet" href="style.css">
+  <title>Ludo With Friend</title>
 </head>
 <body>
-  
+
   <main class="shell">
+
     <section id="lobby" class="panel lobby">
       <div class="hero">
-              <div class="form-card">
-        <label for="playerName">তোর নাম লেখ</label>
-        <input id="playerName" maxlength="18" placeholder="এখানে তোর নাম লেখ">
-        <div class="two-actions">
-          <button id="createRoom" class="primary">নতুন চিপা খুল</button>
-          <button id="showJoin" class="secondary">অন্যের চিপায় ঢুকে যা</button>
+        <div class="form-card">
+
+          <label for="playerName">তোমার নাম লেখো</label>
+          <input id="playerName" maxlength="18"
+                 placeholder="এখানে তোমার নাম লেখো">
+
+          <div class="two-actions">
+            <button id="createRoom" class="primary" disabled>
+              নতুন Room তৈরি করো
+            </button>
+
+            <button id="showJoin" class="secondary" disabled>
+              অন্যের Room-এ Join করো
+            </button>
+          </div>
+
+          <div id="joinArea" class="join-area hidden">
+            <label for="roomCode">Room Code</label>
+            <input id="roomCode" maxlength="6"
+                   placeholder="যেমন: A1B2C3"
+                   autocomplete="off">
+
+            <button id="joinRoom" class="primary full">
+              Room-এ প্রবেশ করো
+            </button>
+          </div>
+
+          <p id="lobbyStatus" class="status" aria-live="polite"></p>
+
         </div>
-        <div id="joinArea" class="join-area hidden">
-          <label for="roomCode">চিপার কোড</label>
-          <input id="roomCode" maxlength="6" placeholder="যেমন: A1B2C3" autocomplete="off">
-          <button id="joinRoom" class="primary full">চিপায় ঢোক</button>
-        </div>
-        <p id="lobbyStatus" class="status" aria-live="polite"></p>
       </div>
-          </section>
+    </section>
 
     <section id="game" class="game-layout hidden">
+
       <div class="game-main">
+
         <div class="room-head panel">
-          <div><span class="eyebrow">তোর চিপার কোড</span><h2 id="roomLabel">------</h2></div>
-          <button id="copyRoom" class="secondary small">কপি</button>
-          <button id="leaveRoom" class="ghost small">Gud Nait</button>
-        </div>
-        <div class="players panel" id="players"></div>
-        <div class="board-wrap panel">
-          <div id="board" class="board" aria-label="বালের গেম"></div>
-          <div class="board-bottom">
-            <div class="turn-info"><span id="turnDot" class="turn-dot"></span><span id="turnText">দম ধর...</span></div>
-            <button id="rollDice" class="dice-button" disabled><span id="diceFace">🎲</span><small>টোকা দে</small></button>
+          <div>
+            <span class="eyebrow">Room Code</span>
+            <h2 id="roomLabel">------</h2>
           </div>
-          <p id="gameMessage" class="game-message">আরও একটা আশুক</p>
-          <button id="startGame" class="primary full hidden">খেলা শুরু করলাম?</button>
+
+          <button id="copyRoom" class="secondary small">
+            কপি
+          </button>
+
+          <button id="leaveRoom" class="ghost small">
+            Leave
+          </button>
+        </div>
+
+        <div class="players panel" id="players"></div>
+
+        <div class="board-wrap panel">
+
+          <div id="board" class="board"
+               aria-label="Ludo Game Board"></div>
+
+          <div class="board-bottom">
+
+            <div class="turn-info">
+              <span id="turnDot" class="turn-dot"></span>
+              <span id="turnText">অপেক্ষা করো...</span>
+            </div>
+
+            <button id="rollDice" class="dice-button" disabled>
+              <span id="diceFace">🎲</span>
+              <small>Roll Dice</small>
+            </button>
+
+          </div>
+
+          <p id="gameMessage" class="game-message">
+            খেলা শুরু হওয়ার অপেক্ষায়...
+          </p>
+
+          <button id="startGame" class="primary full hidden">
+            খেলা শুরু করো
+          </button>
+
         </div>
       </div>
 
       <aside class="chat panel">
-        <div class="chat-title"><div><h3></h3><small>ভাল্লাগেনা</small></div><span class="chat-live">LIVE</span></div>
+
+        <div class="chat-title">
+          <div>
+            <h3>Live Chat</h3>
+            <small>Room Conversation</small>
+          </div>
+          <span class="chat-live">LIVE</span>
+        </div>
+
         <div id="chatMessages" class="chat-messages"></div>
+
         <form id="chatForm" class="chat-form">
-          <input id="chatInput" maxlength="240" placeholder="বালের কথা লেখ..." autocomplete="off">
+          <input id="chatInput" maxlength="240"
+                 placeholder="মেসেজ লেখো..."
+                 autocomplete="off">
+
           <button aria-label="পাঠাও" type="submit">➤</button>
         </form>
+
         <div class="quick-emojis">
-          <button type="button">😀</button><button type="button">😂</button><button type="button">🫩</button><button type="button">❤️</button><button type="button">🙏</button>
+          <button type="button">😀</button>
+          <button type="button">😂</button>
+          <button type="button">🫩</button>
+          <button type="button">❤️</button>
+          <button type="button">🙏</button>
         </div>
+
       </aside>
+
     </section>
 
   </main>
 
   <div id="toast" class="toast" role="status"></div>
+
   <script type="module" src="app.js"></script>
+
 </body>
 </html>
