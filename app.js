@@ -4,13 +4,15 @@ import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/1
 import { getDatabase, ref, get, set, update, onValue, push, runTransaction, serverTimestamp, onDisconnect } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyAXdwwYL4ImOAAwAG5b4UKSb4mkgSJ6Tc",
+  authDomain: "ludo-267eb.firebaseapp.com",
+  databaseURL: "https://ludo-267eb-default-rtdb.firebaseio.com",
+  projectId: "ludo-267eb",
+  storageBucket: "ludo-267eb.firebasestorage.app",
+  messagingSenderId: "505605287490",
+  appId: "1:505605287490:web:9e89634ae10229ceb807db",
+  measurementId: "G-YCZN0RGX4E"
 };
-
 const $ = id => document.getElementById(id);
 const COLORS = ["red","green","yellow","blue"];
 const LABELS = {red:"লাল",green:"সবুজ",yellow:"হলুদ",blue:"নীল"};
